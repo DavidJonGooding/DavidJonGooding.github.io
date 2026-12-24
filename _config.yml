@@ -2,7 +2,7 @@
 title: Dave Gooding
 description: >-
   Dave Gooding, co-founder and CTO of Foundational. Satellite laser ranging,
-  space optics, and knowing precisely where things are in orbit.
+  optical engineering, astronomical instrumentation and orbital sustainability.
 url: https://davegooding.com
 baseurl: ""
 lang: en-GB
@@ -17,18 +17,21 @@ author:
     name: Foundational
     url: https://foundational.space
   links:
-    linkedin: https://www.linkedin.com/in/dave-gooding-82b71259/
-    github: https://github.com/davidjongooding
+    linkedin: https://www.linkedin.com/in/davegooding/
+    github: https://github.com/DavidJonGooding
     orcid: https://orcid.org/0009-0000-6157-1657
     scholar: https://scholar.google.com/citations?user=BFtzs9sAAAAJ
+    researchgate: https://www.researchgate.net/profile/David-Gooding
+  # Optional: add a public professional email alias here when ready.
+  # contact_email: hello@example.com
 
 # Used by jekyll-seo-tag
 logo: /images/me.png
 social:
   name: Dave Gooding
   links:
-    - https://www.linkedin.com/in/dave-gooding-82b71259/
-    - https://github.com/davidjongooding
+    - https://www.linkedin.com/in/davegooding/
+    - https://github.com/DavidJonGooding
     - https://orcid.org/0009-0000-6157-1657
     - https://scholar.google.com/citations?user=BFtzs9sAAAAJ
     - https://www.researchgate.net/profile/David-Gooding
@@ -65,6 +68,8 @@ exclude:
   - LICENSE
   - vendor
   - .bundle
+  - scripts
+  - .github
   - "*.py"
 
 theme: null

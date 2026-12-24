@@ -1,7 +1,12 @@
 <footer class="site-footer">
-  <p class="links">
-    {% for l in site.author.links %}<a href="{{ l[1] }}" rel="me">{{ l[0] | replace: "linkedin", "LinkedIn" | replace: "github", "GitHub" | replace: "orcid", "ORCID" | replace: "scholar", "Google Scholar" }}</a>{% endfor %}
-    {% if site.posts.size > 0 %}<a href="{{ '/feed.xml' | relative_url }}">RSS</a>{% endif %}
-  </p>
-  <p class="fine">© {{ 'now' | date: "%Y" }} {{ site.author.name }}</p>
+  <nav class="links" aria-label="Profiles and feeds">
+    <a href="{{ '/contact/' | relative_url }}">Contact</a>
+    <a href="{{ site.author.links.linkedin | escape }}" rel="me">LinkedIn</a>
+    <a href="{{ site.author.links.github | escape }}" rel="me">GitHub</a>
+    <a href="{{ site.author.links.orcid | escape }}" rel="me">ORCID</a>
+    <a href="{{ site.author.links.scholar | escape }}" rel="me">Google Scholar</a>
+    <a href="{{ '/orbital-notes.xml' | relative_url }}">Orbital Notes RSS</a>
+    {% if site.posts.size > 0 %}<a href="{{ '/feed.xml' | relative_url }}">Website RSS</a>{% endif %}
+  </nav>
+  <p class="fine">© {{ 'now' | date: "%Y" }} {{ site.author.name | escape }}</p>
 </footer>

@@ -1,0 +1,35 @@
+# Public project highlights. Use only material already cleared for publication.
+- id: satellite-laser-ranging
+  title: Precision satellite tracking
+  organisation: Foundational
+  summary: Satellite laser ranging and space situational awareness. Ground stations and software that turn returned photons into precise orbital information.
+  research: laser-ranging
+  website: https://foundational.space
+- id: harmoni
+  title: HARMONI at the ELT
+  organisation: University of Oxford
+  summary: Instrumentation for the Extremely Large Telescope's first-light spectrograph, including characterisation of volume phase holographic gratings and cryogenic alignment.
+  research: harmoni
+  image: /images/elt_small.png
+  image_alt: ESO render of the Extremely Large Telescope
+  width: 500
+  height: 310
+  credit: Render — ESO
+- id: earth-observation
+  title: Earth-observation optics
+  organisation: Surrey Satellite Technology Ltd
+  summary: Optical payload design, integration and testing for Earth observation, alongside research into deployable telescopes.
+  research: earth-observation
+  image: /images/sstl_me.png
+  image_alt: Dave integrating an Earth-observation camera in a cleanroom
+  width: 500
+  height: 316
+- id: infrared-detectors
+  title: Infrared astronomy detectors
+  organisation: European Space Agency
+  summary: Characterisation of large-format infrared detectors for future ESA astronomy missions at ESTEC.
+  research: detectors
+  image: /images/esa_me.png
+  image_alt: Infrared detector test campaign at ESTEC
+  width: 500
+  height: 375

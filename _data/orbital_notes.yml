@@ -1,7 +1,8 @@
 url: "https://www.linkedin.com/newsletters/orbital-notes-7540912220428476416/"
 description: "A fortnightly newsletter on space engineering, orbital sustainability and the wider space industry."
 editions:
-  - title: "Space debris has a family tree"
+  - id: space-debris-has-family-tree
+    title: "Space debris has a family tree"
     date: "2026-12-21"
     description: "A research review exploring the origins of space debris and how fragments can become sources of further debris."
     url: "https://www.linkedin.com/pulse/space-debris-has-family-tree-dave-gooding-ubqme/"

@@ -1,6 +1,8 @@
 ---
 layout: page
 title: Research
+description: Scientific and engineering publications by Dave Gooding on satellite laser ranging, astronomical instrumentation, optical payloads and infrared detectors.
+wide: true
 permalink: /research/
 lede: Mostly about light — collecting it, measuring it, sending it back.
 redirect_from:
@@ -8,12 +10,12 @@ redirect_from:
 ---
 <p class="profiles">Also on
   <a href="{{ site.author.links.scholar }}">Google Scholar</a>,
-  <a href="https://www.researchgate.net/profile/David-Gooding">ResearchGate</a> and
+  <a href="{{ site.author.links.researchgate | escape }}">ResearchGate</a> and
   <a href="{{ site.author.links.orcid }}">ORCID</a>.</p>
 {% for g in site.data.publications %}
-<section class="pub-group">
-  <h2>{{ g.group }}</h2>
-  {% if g.note %}<p class="note">{{ g.note }}</p>{% endif %}
+<section class="pub-group" id="{{ g.key | escape }}">
+  <h2>{{ g.group | escape }}</h2>
+  {% if g.note %}<p class="note">{{ g.note | escape }}</p>{% endif %}
   <ul class="pubs">
   {% for p in g.items %}{% include pub.html p=p %}{% endfor %}
   </ul>

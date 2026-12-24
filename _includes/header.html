@@ -1,7 +1,7 @@
 <header class="site-header">
-  <a class="site-name" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
-  <nav>
-    {% assign nav = "Writing:/writing/,Research:/research/,Work:/work/,Gallery:/gallery/" %}{% assign nav = nav | split: "," %}
+  <a class="site-name" href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ site.author.name | escape }}</a>
+  <nav aria-label="Primary navigation">
+    {% assign nav = "Writing:/writing/,Research:/research/,Work:/work/,Gallery:/gallery/,Contact:/contact/" | split: "," %}
     {% for item in nav %}{% assign parts = item | split: ":" %}
     <a href="{{ parts[1] | relative_url }}"{% if page.url contains parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
     {% endfor %}

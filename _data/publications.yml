@@ -1,8 +1,9 @@
 # Publications, grouped by theme. Newest first within each group.
 # `authors`: use "D. Gooding" exactly so it is highlighted on the page.
-# `featured: true` pins an item to the top of the Research page.
+# `featured: true` includes an item in Selected research on the homepage.
 
 - group: Space situational awareness & laser ranging
+  key: laser-ranging
   items:
     - title: A tri-static ground-based laser ranging method for precise satellite attitude determination
       authors: P. Bartram, J. Fletcher, E. Schafer, L. Pieters, D. Gooding, H. Virdee
@@ -43,6 +44,7 @@
       url: https://iafastro.directory/iac/paper/id/73949/summary/
 
 - group: Astronomical instrumentation — HARMONI at the ELT
+  key: harmoni
   note: DPhil research at the University of Oxford on the first-light integral field spectrograph for ESO's Extremely Large Telescope.
   items:
     - title: "HARMONI at ELT: characterizing spatial variations in transmission efficiency of volume phase holographic diffraction gratings"
@@ -83,6 +85,7 @@
       doi: 10.1117/12.2562144
 
 - group: Earth observation optics
+  key: earth-observation
   note: Optical payload work at Surrey Satellite Technology Ltd.
   items:
     - title: A novel deployable telescope for Earth observation
@@ -108,6 +111,7 @@
       url: https://www.researchgate.net/publication/336120418
 
 - group: Detectors and early work
+  key: detectors
   note: Infrared detector characterisation at ESA ESTEC, and mm-wave receivers at RAL Space.
   items:
     - title: First proton and gamma radiation of the MCT NIR European astronomy large format array detector
@@ -132,16 +136,20 @@
       url: https://www.researchgate.net/publication/269928233
 
 - group: Outreach writing — Astrobites
+  key: astrobites
   items:
     - title: How do you see a firefly next to a spotlight?
+      date: "2021-06-21"
       venue: Astrobites
       year: 2021
       url: https://astrobites.org/2021/06/21/adi_sdi_sphere/
     - title: The Young Graduate Trainee scheme at the European Space Agency
+      date: "2021-03-12"
       venue: Astrobites
       year: 2021
       url: https://astrobites.org/2021/03/12/esa_ygt/
     - title: Is this how we will discover missing black holes?
+      date: "2021-02-04"
       venue: Astrobites
       year: 2021
       url: https://astrobites.org/2021/02/04/how-we-will-discover-missing-black-holes/

@@ -1,8 +1,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title and page.url != "/" %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+<title>{% if page.url == "/" %}{{ site.title | escape }} — Space engineering &amp; orbital sustainability{% elsif page.title %}{{ page.title | escape }} | {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
 {% seo title=false %}
-{% feed_meta %}
+{% if page.url == '/404.html' %}<meta name="robots" content="noindex">{% endif %}
+{% if site.posts.size > 0 %}{% feed_meta %}{% endif %}
+<link rel="alternate" type="application/rss+xml" title="Orbital Notes" href="{{ '/orbital-notes.xml' | absolute_url }}">
 <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -1,0 +1,26 @@
+{% assign editions = site.data.orbital_notes.editions | sort: "date" | reverse %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": {{ page.url | absolute_url | append: "#page" | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "name": "Writing by Dave Gooding",
+  "description": {{ page.description | jsonify }},
+  "author": {"@id": {{ site.url | append: "/#person" | jsonify }}, "@type": "Person", "name": {{ site.author.name | jsonify }}},
+  "mainEntity": {
+    "@type": "ItemList",
+    "name": "Orbital Notes editions",
+    "itemListElement": [
+      {% for edition in editions %}
+      {
+        "@type": "ListItem",
+        "position": {{ forloop.index }},
+        "name": {{ edition.title | jsonify }},
+        "url": {{ edition.url | default: site.data.orbital_notes.url | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }
+}
+</script>
