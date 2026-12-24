@@ -1,6 +1,6 @@
 {% assign notes = site.data.orbital_notes %}
 <p>{{ notes.description | escape }}</p>
-<p class="more"><a href="{{ notes.url | escape }}">Read and subscribe on LinkedIn →</a></p>
+<p class="more"><a href="{{ notes.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Read and subscribe on LinkedIn (opens in a new tab)">Read and subscribe on LinkedIn <span aria-hidden="true">↗</span></a></p>
 {% assign editions = notes.editions | sort: "date" | reverse %}
 {% if editions.size > 0 %}
 {% assign lim = include.limit | default: 1000 %}
@@ -10,12 +10,12 @@
     <time datetime="{{ edition.date | date: '%Y-%m-%d' }}">{{ edition.date | date: "%b %Y" }}</time>
     <div>
       {% if edition.url %}
-      <a href="{{ edition.url | escape }}">{{ edition.title | escape }}</a>
+      <a href="{{ edition.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ edition.title | escape }} (opens in a new tab)">{{ edition.title | escape }} <span aria-hidden="true">↗</span></a>
       {% else %}
       <strong>{{ edition.title | escape }}</strong>
       {% endif %}
       {% if edition.description %}<p>{{ edition.description | escape }}</p>{% endif %}
-      {% unless edition.url %}<p><a href="{{ notes.url | escape }}">Find this edition in Orbital Notes on LinkedIn →</a></p>{% endunless %}
+      {% unless edition.url %}<p><a href="{{ notes.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Find this edition in Orbital Notes on LinkedIn (opens in a new tab)">Find this edition in Orbital Notes on LinkedIn <span aria-hidden="true">↗</span></a></p>{% endunless %}
     </div>
   </li>
   {% endfor %}
