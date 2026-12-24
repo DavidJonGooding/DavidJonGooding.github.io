@@ -19,13 +19,16 @@ redirect_from:
   <p>Building <a href="https://foundational.space">Foundational</a>. We use lasers to measure the distance to satellites and turn those measurements into orbits precise enough to act on.</p>
 </section>
 
-{% if site.posts.size > 0 %}
 <section>
   <h2>Writing</h2>
+  <h3>Orbital Notes</h3>
+  {% include orbital-notes.html limit=2 %}
+  {% if site.posts.size > 0 %}
+  <h3>From the website</h3>
   {% include post-list.html posts=site.posts limit=3 %}
+  {% endif %}
   <p class="more"><a href="{{ '/writing/' | relative_url }}">All writing →</a></p>
 </section>
-{% endif %}
 
 <section>
   <h2>Selected research</h2>

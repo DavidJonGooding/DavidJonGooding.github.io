@@ -39,6 +39,21 @@ Commit and push to `master`. GitHub Pages rebuilds in about a minute. The post a
 
 To write straight from the browser: on GitHub, go to the `_posts/` folder, click **Add file → Create new file**, name it as above and commit.
 
+## Adding an Orbital Notes edition
+
+LinkedIn remains the publication and subscription platform. The website lists editions without duplicating their text.
+
+After publishing on LinkedIn, open `_data/orbital_notes.yml` and add an entry under `editions`:
+
+```yaml
+  - title: "Article title"
+    date: "2026-12-21"
+    description: "A short summary."
+    url: "https://www.linkedin.com/pulse/..."
+```
+
+Use the actual article URL, not the URL of its accompanying LinkedIn post. The URL is optional; without it the listing links to the newsletter instead. Commit the change to `master` and GitHub Pages will update the Writing page and the two most recent editions on the homepage. Editions are sorted by date automatically.
+
 ## Adding to the gallery
 
 1. Put the image in `images/gallery/`. Aim for about 1600 px on the long edge, saved as JPEG at around 80% quality.
