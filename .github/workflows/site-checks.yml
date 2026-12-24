@@ -1,0 +1,45 @@
+name: Site checks
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Validate metadata and publishing helper
+        run: |
+          ruby scripts/check_data.rb
+          ruby scripts/test_newsletter.rb
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+          if git ls-files '_drafts/*' | grep -q .; then
+            echo "::error::Private drafts must not be committed to this public repository."
+            exit 1
+          fi
+      - name: Build with the GitHub Pages Jekyll image
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Check generated pages, internal links and RSS
+        run: python3 scripts/check_site.py
+      - name: Probe external links (trusted scheduled or manual runs)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/check_site.py --external

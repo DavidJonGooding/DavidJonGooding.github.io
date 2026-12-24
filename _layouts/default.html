@@ -3,11 +3,13 @@
 <head>
 {% include head.html %}
 {% if page.url == "/" %}{% include person-schema.html %}{% endif %}
+{% if page.url == "/writing/" %}{% include writing-schema.html %}{% endif %}
 </head>
 <body>
-<div class="wrap">
+<a class="skip-link" href="#content">Skip to main content</a>
+<div class="wrap{% if page.url == '/' %} wrap--home{% elsif page.wide %} wrap--wide{% endif %}">
 {% include header.html %}
-<main id="content">
+<main id="content" tabindex="-1">
 {{ content }}
 </main>
 {% include footer.html %}

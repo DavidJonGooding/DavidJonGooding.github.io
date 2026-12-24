@@ -2,6 +2,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": {{ site.url | append: "/#person" | jsonify }},
   "name": {{ site.author.name | jsonify }},
   "url": {{ site.url | jsonify }},
   "image": {{ site.author.image | absolute_url | jsonify }},
@@ -12,7 +13,7 @@
     { "@type": "CollegeOrUniversity", "name": "University College London" },
     { "@type": "CollegeOrUniversity", "name": "Cardiff University" }
   ],
-  "knowsAbout": ["Satellite laser ranging", "Space situational awareness", "Optical engineering", "Astronomical instrumentation", "Ground stations"],
+  "knowsAbout": ["Satellite laser ranging", "Space situational awareness", "Optical engineering", "Astronomical instrumentation", "Ground stations", "Orbital sustainability", "Space debris"],
   "sameAs": {{ site.social.links | jsonify }}
 }
 </script>

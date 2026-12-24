@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /orbital-notes.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{% assign notes = site.data.orbital_notes %}{% assign editions = notes.editions | sort: "date" | reverse %}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Orbital Notes — {{ site.author.name | xml_escape }}</title>
+    <link>{{ '/writing/' | absolute_url | xml_escape }}</link>
+    <description>{{ notes.description | xml_escape }}</description>
+    <language>{{ site.lang | xml_escape }}</language>
+    <atom:link href="{{ '/orbital-notes.xml' | absolute_url | xml_escape }}" rel="self" type="application/rss+xml" />
+    {% if editions.size > 0 %}<lastBuildDate>{{ editions.first.date | date_to_rfc822 }}</lastBuildDate>{% endif %}
+    {% for edition in editions %}
+    <item>
+      <title>{{ edition.title | xml_escape }}</title>
+      <link>{{ edition.url | default: notes.url | xml_escape }}</link>
+      <description>{{ edition.description | xml_escape }}</description>
+      <guid isPermaLink="false">urn:davegooding:orbital-notes:{{ edition.id | xml_escape }}</guid>
+      <pubDate>{{ edition.date | date_to_rfc822 }}</pubDate>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

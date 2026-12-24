@@ -1,0 +1,21 @@
+<ul class="project-list">
+{% for project in site.data.projects %}
+  <li class="project">
+    <div>
+      <p class="meta">{{ project.organisation | escape }}</p>
+      <h3>{{ project.title | escape }}</h3>
+      <p>{{ project.summary | escape }}</p>
+      <p class="more project-links">
+        <a href="{{ '/research/' | relative_url }}#{{ project.research | escape }}">Related publications →</a>
+        {% if project.website %}<a href="{{ project.website | escape }}">Project website →</a>{% endif %}
+      </p>
+    </div>
+    {% if project.image %}
+    <figure>
+      <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt | escape }}" width="{{ project.width }}" height="{{ project.height }}" loading="lazy" decoding="async">
+      {% if project.credit %}<figcaption>{{ project.credit | escape }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+  </li>
+{% endfor %}
+</ul>

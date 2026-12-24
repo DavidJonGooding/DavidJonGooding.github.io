@@ -1,16 +1,18 @@
 ---
 layout: default
+description: Dave Gooding, co-founder and CTO of Foundational, writing about space engineering, satellite laser ranging, optical instrumentation and orbital sustainability.
 redirect_from:
   - /about/
   - /about.html
 ---
-<section class="hero">
-  <img class="avatar" src="{{ '/images/me.png' | relative_url }}" alt="Dave Gooding" width="120" height="120">
+<section class="hero" aria-labelledby="home-title">
+  <img class="avatar" src="{{ '/images/me.png' | relative_url }}" alt="Dave Gooding" width="400" height="400">
   <div>
-    <h1>Dave Gooding</h1>
+    <h1 id="home-title">Dave Gooding</h1>
     <p class="role">Co-founder &amp; CTO, <a href="https://foundational.space">Foundational</a></p>
     <p class="lede">I work on knowing exactly where things are in orbit.</p>
-    <p class="lede">Before this: instruments for the world's largest telescope, cameras for Earth-observation satellites, infrared detectors for ESA.</p>
+    <p class="lede">My background spans satellite laser ranging, optical engineering and astronomical instrumentation. I write about space engineering and the long-term sustainability of Earth's orbital environment.</p>
+    <p class="hero-links"><a href="{{ '/writing/' | relative_url }}">Read my writing</a> <a href="{{ '/contact/' | relative_url }}">Get in touch</a></p>
   </div>
 </section>
 
@@ -19,15 +21,20 @@ redirect_from:
   <p>Building <a href="https://foundational.space">Foundational</a>. We use lasers to measure the distance to satellites and turn those measurements into orbits precise enough to act on.</p>
 </section>
 
-<section>
-  <h2>Writing</h2>
-  <h3>Orbital Notes</h3>
-  {% include orbital-notes.html limit=2 %}
+<section class="writing-preview">
+  <h2>Latest writing</h2>
+  {% include orbital-notes.html limit=2 heading_level=3 %}
   {% if site.posts.size > 0 %}
   <h3>From the website</h3>
   {% include post-list.html posts=site.posts limit=3 %}
   {% endif %}
   <p class="more"><a href="{{ '/writing/' | relative_url }}">All writing →</a></p>
+</section>
+
+<section>
+  <h2>Selected projects</h2>
+  {% include project-list.html %}
+  <p class="more"><a href="{{ '/work/' | relative_url }}">Career and projects →</a></p>
 </section>
 
 <section>
@@ -37,3 +44,4 @@ redirect_from:
   </ul>
   <p class="more"><a href="{{ '/research/' | relative_url }}">All publications →</a></p>
 </section>
+{% include book-teaser.html %}

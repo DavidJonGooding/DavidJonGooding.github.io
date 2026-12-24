@@ -1,15 +1,13 @@
 ---
 layout: page
 title: Writing
+description: Orbital Notes, Dave Gooding's newsletter on space engineering and orbital sustainability, plus his science communication articles for Astrobites.
 permalink: /writing/
-lede: Notes on orbits, instruments, and building things that work.
+lede: Research reviews, science communication and notes on orbits, instruments, and building things that work.
 redirect_from:
   - /year-archive/
 ---
-<section>
-  <h2>Orbital Notes</h2>
-  {% include orbital-notes.html %}
-</section>
+{% include orbital-notes.html heading_level=2 %}
 {% if site.posts.size > 0 %}
 <section>
   <h2>From the website</h2>
@@ -20,3 +18,23 @@ redirect_from:
   {% endfor %}
 </section>
 {% endif %}
+{% assign outreach = site.data.publications | where: "key", "astrobites" | first %}
+{% if outreach.items.size > 0 %}
+<section>
+  <h2>Astrobites</h2>
+  <p>Science communication articles from my time as an astrophysics researcher, covering astronomy and careers in space.</p>
+  <ul class="post-list">
+  {% assign articles = outreach.items | sort: "date" | reverse %}
+  {% for article in articles %}
+    <li>
+      <time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: "%b %Y" }}</time>
+      <div>
+        <a href="{{ article.url | escape }}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="astrobites-article-{{ article.title | slugify }}" data-goatcounter-title="{{ article.title | escape }}">{{ article.title | escape }} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        <p>Astrobites</p>
+      </div>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% include book-teaser.html %}

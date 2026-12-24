@@ -1,0 +1,8 @@
+{% assign book = site.data.book %}
+{% if book.enabled == true and book.title and book.description %}
+<section class="book-teaser">
+  <h2>{{ book.title | escape }}</h2>
+  <p>{{ book.description | escape }}</p>
+  {% if book.url %}<p class="more"><a href="{{ book.url | escape }}">Find out more →</a></p>{% endif %}
+</section>
+{% endif %}

@@ -5,3 +5,7 @@ Gemfile.lock
 vendor/
 .bundle/
 .DS_Store
+# Never commit private drafts to the public repository.
+_drafts/
+*.tmp
+__pycache__/

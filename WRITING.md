@@ -27,32 +27,65 @@ Then write in normal Markdown. Useful extras:
 
 ## 2. Work on it privately (optional)
 
-Put unfinished posts in `_drafts/` with no date in the filename (`_drafts/why-laser-ranging.md`). They're never published. To preview them locally:
+**This GitHub repository is public.** Jekyll not rendering a draft is not a privacy boundary: committed files, feature branches and pull requests can be visible to anyone. Keep unpublished writing in a private document, local folder or private repository outside this site.
+
+For purely local previews, use a local clone's ignored `_drafts/` folder with no date in the filename, then:
 
     bundle exec jekyll serve --drafts
 
-and open http://localhost:4000. When it's ready, move it to `_posts/` with a date prefix.
+Open http://localhost:4000. The ignored folder and CI check are safeguards, not guarantees of confidentiality; never force-add private drafts or sensitive material. When ready for public review, copy only the approved text into `_posts/` with a date prefix.
 
 ## 3. Publish
 
-Commit and push to `master`. GitHub Pages rebuilds in about a minute. The post appears on the home page, at `/writing/`, in `feed.xml` and in the sitemap automatically.
+Commit the approved post to a feature branch and open a pull request. After the Site checks pass and the pull request is merged to `master`, GitHub Pages rebuilds. The post appears on the home page, at `/writing/`, in `feed.xml` and in the sitemap automatically.
 
-To write straight from the browser: on GitHub, go to the `_posts/` folder, click **Add file → Create new file**, name it as above and commit.
+To write straight from the browser: on GitHub, go to the `_posts/` folder, click **Add file → Create new file**, name it as above, then choose to create a new branch and open a pull request.
 
 ## Adding an Orbital Notes edition
 
-LinkedIn remains the publication and subscription platform. The website lists editions without duplicating their text.
+LinkedIn remains the publication and subscription platform. After publishing there:
 
-After publishing on LinkedIn, open `_data/orbital_notes.yml` and add an entry under `editions`:
+1. Copy the actual article link (a `/pulse/` URL), not its accompanying LinkedIn post.
+2. Create a short, original description for the website and identify the publication date.
+3. Use the helper from the repository root:
 
-```yaml
-  - title: "Article title"
-    date: "2026-12-21"
-    description: "A short summary."
-    url: "https://www.linkedin.com/pulse/..."
+```sh
+ruby scripts/newsletter.rb add \
+  --title "Article title" \
+  --date 2026-12-21 \
+  --description "A short summary." \
+  --url "https://www.linkedin.com/pulse/article-title/"
 ```
 
-Use the actual article URL, not the URL of its accompanying LinkedIn post. The URL is optional; without it the listing links to the newsletter instead. Commit the change to `master` and GitHub Pages will update the Writing page and the two most recent editions on the homepage. Editions are sorted by date automatically.
+Use `--dry-run` to preview the output without saving. The helper strips LinkedIn tracking parameters, creates a stable article identifier, prevents duplicate editions and sorts by date. You can specify `--id` explicitly. For a cover image already approved for public use, place it in `images/` and pass `--image /images/example.jpg --image-alt "Meaningful description" --image-width 1200 --image-height 630` using its actual dimensions.
+
+Alternatively, edit `_data/orbital_notes.yml` directly:
+
+```yaml
+  - id: article-title
+    title: "Article title"
+    date: "2026-12-21"
+    description: "A short summary."
+    url: "https://www.linkedin.com/pulse/article-title/"
+```
+
+Keep `id` unchanged once published: it is used for the RSS GUID and analytics. Every new entry is checked for complete metadata, canonical LinkedIn links and duplicate identifiers. Run `ruby scripts/newsletter.rb check`, commit the metadata to a feature branch and open a pull request.
+
+After merging, GitHub Pages updates the Writing page, two recent homepage editions and the [Orbital Notes RSS feed](https://davegooding.com/orbital-notes.xml) from that same data file. No scraping or duplicated article body is needed.
+
+### Analytics
+
+In GoatCounter, the click events are named:
+
+- `orbital-notes-subscribe` — clicks to the newsletter page, **not confirmed subscriptions**.
+- `orbital-notes-article-<id>` — clicks to each LinkedIn article.
+- `astrobites-article-<slug>` — clicks to the Astrobites archive articles from Writing.
+
+Events use the existing production-only analytics script. No new analytics vendor or cookies are added. See [GoatCounter events](https://www.goatcounter.com/help/events).
+
+## Preparing a future book feature
+
+The optional book feature is disabled by default in `_data/book.yml`. Only after a public announcement is approved, add a public `title`, short `description` and optional `url`, then change `enabled` to `true`. The approved details will appear on the homepage and Writing page. Private titles, drafts and dates should remain outside the public repository.
 
 ## Adding to the gallery
 
@@ -61,6 +94,8 @@ Use the actual article URL, not the URL of its accompanying LinkedIn post. The U
 
 ```yaml
 - src: /images/gallery/station-dusk.jpg
+  width: 1600
+  height: 1067
   caption: First light
   place: Somewhere dark
   year: 2026
